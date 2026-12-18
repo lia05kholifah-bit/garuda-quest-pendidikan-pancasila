@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#8f1f2d">
+<title>GARUDA QUEST – Pendidikan Pancasila Kelas IV</title>
+<style>
+:root{--red:#8f1f2d;--gold:#eab64d;--ink:#24313d;--line:#e7ded0;--muted:#647482}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#f8ead5,#eaf1f5);font-family:system-ui,sans-serif;color:var(--ink);min-height:100vh}
+header{background:var(--red);color:white;text-align:center;padding:22px}header h1{margin:0;font-size:clamp(26px,5vw,40px)}header p{margin:6px 0 0;color:#ffe8c0}
+main{max-width:900px;margin:22px auto;padding:0 14px 42px}.panel{background:white;border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 12px 34px #34131a18;margin:14px 0}.hero{text-align:center}.eagle{font-size:52px}.btn{border:0;border-radius:12px;padding:12px 18px;background:var(--red);color:white;font-weight:750;cursor:pointer;font-size:15px}.btn.gold{background:var(--gold);color:#38280f}.btn.light{background:#e9eef2;color:var(--ink)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}.unit{border:2px solid var(--line);border-radius:16px;padding:17px;text-align:left;background:#fff;cursor:pointer}.unit:hover{box-shadow:0 8px 22px #2222}.unit h3{margin:8px 0 5px}.symbol{font-size:34px}.muted,small{color:var(--muted)}.tag{display:inline-block;background:#f8edda;color:#765019;padding:5px 10px;border-radius:99px;font-size:12px;font-weight:800}.question{font-size:19px;line-height:1.45;font-weight:750;margin:12px 0 16px}.option{display:block;width:100%;text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:13px 15px;margin:9px 0;font-size:16px;cursor:pointer;color:var(--ink)}.option.correct{border-color:#317452;background:#e9f6ee}.option.wrong{border-color:#bd3e48;background:#fff0f0}.feedback{padding:13px;border-radius:12px;margin:14px 0;background:#f0f5f8;line-height:1.5}.mission{background:#fff8e8;border:1px solid #f1d59c;border-radius:14px;padding:16px;margin:12px 0}.bar{height:10px;background:#e9edf0;border-radius:99px;overflow:hidden;margin:10px 0 18px}.bar span{display:block;height:100%;background:var(--gold);width:0;transition:width .2s}.hidden{display:none!important}.score{font-size:32px;font-weight:850;color:var(--red)}footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+</style>
+</head>
+<body>
+<header><h1>🦅 GARUDA QUEST</h1><p>Petualangan belajar Pendidikan Pancasila · Fase B · Kelas IV SD/MI</p></header>
+<main>
+<section id="home" class="panel hero"><div class="eagle">🦅 🇮🇩</div><h2>Selamat datang, Penjelajah Garuda!</h2><p>Jelajahi empat pos pembelajaran. Jawab pertanyaan, selesaikan misi, dan kumpulkan lencana.</p><div class="mission"><b>Petunjuk bermain</b><br>Pilih satu pos. Jawab lima pertanyaan pilihan ganda, baca umpan balik, lalu selesaikan misi tindakan. Setiap jawaban benar bernilai 10 poin.</div><p class="muted">Permainan tidak meminta nama lengkap atau data pribadi.</p><button class="btn" onclick="showMap()">Mulai Petualangan</button></section>
+<section id="map" class="panel hidden"><div class="tag">PETA PETUALANGAN</div><h2>Pilih Pos GARUDA QUEST</h2><div class="grid" id="units"></div><p class="muted">Selesaikan keempat pos untuk menuntaskan petualangan.</p></section>
+<section id="play" class="panel hidden"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><button class="btn light" onclick="showMap()">← Peta</button><span class="tag" id="unitTag"></span><span class="tag" id="stepTag"></span></div><div class="bar"><span id="progress"></span></div><div id="quizArea"></div></section>
+<section id="result" class="panel hero hidden"><div class="eagle" id="badge">🏅</div><h2 id="resultTitle">Pos selesai!</h2><div class="score" id="resultScore"></div><p id="resultText"></p><button class="btn" onclick="showMap()">Kembali ke Peta</button> <button class="btn light" onclick="retry()">Ulangi Pos</button></section>
+<section id="finish" class="panel hero hidden"><div class="eagle">🏆🦅</div><h2>Petualangan Selesai!</h2><div class="score" id="finalScore"></div><p>Kamu telah menuntaskan empat pos. Terus terapkan nilai Pancasila dalam kehidupan sehari-hari.</p><button class="btn" onclick="resetGame()">Mulai Lagi</button></section>
+</main><footer>GARUDA QUEST · Media penguatan pembelajaran Pendidikan Pancasila · Tidak mengumpulkan data pribadi.</footer>
+<script>
+const DATA=[
+{id:1,title:"Pancasila",symbol:"⭐",desc:"Makna sila dan penerapannya dalam kehidupan",mission:"Sebutkan satu contoh sikap yang mencerminkan sila kedua dan satu contoh sila keempat di sekolah.",qs:[
+["Dina menolong teman yang terjatuh. Sikap ini mencerminkan sila ...",["Ketuhanan Yang Maha Esa","Kemanusiaan yang Adil dan Beradab","Persatuan Indonesia","Keadilan Sosial"],1,"Menolong teman menunjukkan kepedulian dan sikap kemanusiaan."],
+["Kelas memilih ketua melalui diskusi dan mendengarkan pendapat. Ini contoh sila ...",["Pertama","Kedua","Keempat","Kelima"],2,"Musyawarah untuk mengambil keputusan merupakan penerapan sila keempat."],
+["Lambang sila ketiga adalah ...",["Bintang","Rantai","Pohon beringin","Padi dan kapas"],2,"Pohon beringin melambangkan Persatuan Indonesia."],
+["Siapa yang menyampaikan pidato tentang dasar negara pada 1 Juni 1945?",["Ir. Soekarno","Moh. Hatta","Ki Hajar Dewantara","Jenderal Sudirman"],0,"Ir. Soekarno menyampaikan pidato pada sidang BPUPK tanggal 1 Juni 1945."],
+["Bahasa Indonesia menjadi bahasa persatuan karena ...",["Menghapus bahasa daerah","Membantu masyarakat beragam daerah saling memahami","Hanya digunakan di sekolah","Menggantikan semua budaya daerah"],1,"Bahasa Indonesia mempersatukan masyarakat yang memiliki bahasa daerah beragam."]
+]},
+{id:2,title:"UUD NRI Tahun 1945",symbol:"📜",desc:"Aturan, hak, dan kewajiban di rumah dan sekolah",mission:"Sebutkan dua hak dan dua kewajibanmu sebagai murid di sekolah.",qs:[
+["Tujuan aturan kelas adalah ...",["Membuat murid takut","Menjaga kegiatan belajar tertib dan aman","Membatasi semua kegiatan","Menguntungkan ketua kelas"],1,"Aturan membantu semua warga kelas belajar dengan tertib dan aman."],
+["Mendapat kesempatan belajar di sekolah termasuk ...",["Hak","Kewajiban","Hukuman","Hadiah"],0,"Mendapat pendidikan merupakan hak setiap warga negara."],
+["Menjaga buku perpustakaan agar tidak rusak termasuk ...",["Hak","Kewajiban","Pilihan tanpa tanggung jawab","Larangan belajar"],1,"Fasilitas bersama perlu dijaga agar dapat digunakan semua orang."],
+["Contoh menaati aturan di rumah adalah ...",["Membuang sampah sembarangan","Membantu menjaga kebersihan rumah","Mengganggu anggota keluarga","Mengabaikan kesepakatan"],1,"Menjaga kebersihan rumah merupakan bentuk tanggung jawab."],
+["Hak dan kewajiban sebaiknya ...",["Dilaksanakan secara seimbang","Dituntut hanya dari orang lain","Diabaikan","Dilakukan jika mendapat hadiah"],0,"Hak dan kewajiban perlu dipahami serta dilaksanakan secara bertanggung jawab."]
+]},
+{id:3,title:"Bhinneka Tunggal Ika",symbol:"🤝",desc:"Keberagaman identitas dan sikap saling menghargai",mission:"Ceritakan satu contoh perbedaan di kelas dan tindakanmu untuk menghargainya.",qs:[
+["Bhinneka Tunggal Ika memiliki makna ...",["Semua harus sama","Berbeda-beda tetapi tetap satu","Hanya satu budaya","Tidak boleh berbeda pendapat"],1,"Semboyan ini menegaskan persatuan dalam keberagaman."],
+["Teman menggunakan bahasa daerah yang belum kamu pahami. Sikap tepat adalah ...",["Menertawakannya","Bertanya dengan sopan","Memintanya diam","Menjauhinya"],1,"Bertanya dengan sopan menunjukkan rasa ingin tahu dan penghargaan."],
+["Contoh unsur identitas adalah ...",["Nama, bahasa, dan asal daerah","Warna papan tulis","Nomor halaman buku","Ukuran meja"],0,"Identitas dapat berkaitan dengan nama, bahasa, budaya, dan asal daerah."],
+["Saat teman beribadah, kita sebaiknya ...",["Mengganggu","Menghormati dan memberi kesempatan","Memaksanya mengikuti kita","Menertawakannya"],1,"Menghormati teman berarti memberi ruang untuk menjalankan keyakinannya."],
+["Dalam kelompok yang beragam, tugas sebaiknya dibagi ...",["Hanya kepada satu orang","Secara adil dan saling membantu","Berdasarkan asal daerah","Dengan mengecualikan teman"],1,"Kerja sama yang adil memberi kesempatan kepada semua anggota."]
+]},
+{id:4,title:"Negara Kesatuan Republik Indonesia",symbol:"🇮🇩",desc:"Lingkungan tempat tinggal dan gotong royong",mission:"Urutkan pengenalan lingkungan tempat tinggal dari RT, RW, desa/kelurahan, hingga kecamatan. Jelaskan bahwa semuanya berada dalam wilayah NKRI.",qs:[
+["Lingkungan tempat tinggal merupakan bagian dari ...",["Negara lain","Wilayah NKRI","Satu sekolah saja","Satu keluarga saja"],1,"Lingkungan tempat tinggal berada dalam wilayah Negara Kesatuan Republik Indonesia."],
+["RT dan RW merupakan ...",["Tingkatan pemerintahan formal","Satuan lingkungan kemasyarakatan","Nama provinsi","Nama kecamatan"],1,"RT dan RW membantu pelayanan serta kehidupan kemasyarakatan di lingkungan warga."],
+["Contoh kerja sama di lingkungan adalah ...",["Gotong royong membersihkan selokan","Membuang sampah ke jalan","Merusak taman","Menolak membantu tetangga"],0,"Gotong royong dilakukan untuk kepentingan dan kenyamanan bersama."],
+["Agar kerja bakti berjalan baik, warga sebaiknya ...",["Membiarkan satu orang bekerja","Membagi tugas dan saling membantu","Bersaing menyelesaikan tugas","Menolak pendapat orang lain"],1,"Pembagian tugas yang adil membantu kegiatan berjalan lancar."],
+["Persatuan dalam keberagaman dapat dijaga dengan ...",["Menghargai perbedaan dan bekerja sama","Memaksakan kebiasaan sendiri","Memilih teman yang sama saja","Menghindari kegiatan bersama"],0,"Menghargai perbedaan dan bekerja sama memperkuat persatuan."]
+]}
+];
+let current=0,index=0,score=0,answered=false,earned=[0,0,0,0],done=[false,false,false,false];
+const $=id=>document.getElementById(id);
+function hideAll(){["home","map","play","result","finish"].forEach(x=>$(x).classList.add("hidden"))}
+function showMap(){hideAll();$("map").classList.remove("hidden");renderMap()}
+function renderMap(){$("units").innerHTML=DATA.map((u,i)=>'<button class="unit" onclick="startUnit('+i+')"><div class="symbol">'+u.symbol+'</div><h3>Pos '+u.id+' · '+u.title+'</h3><small>'+u.desc+'</small><p><b>'+(done[i]?"✓ Selesai · ":"Belum selesai · ")+earned[i]+' poin</b></p></button>').join("")}
+function startUnit(i){current=i;index=0;score=0;answered=false;hideAll();$("play").classList.remove("hidden");$("unitTag").textContent="POS "+DATA[i].id+" · "+DATA[i].title;renderQuestion()}
+function renderQuestion(){let u=DATA[current];$("stepTag").textContent="Soal "+(index+1)+" / 5";$("progress").style.width=(index/5*100)+"%";let q=u.qs[index];$("quizArea").innerHTML='<span class="tag">PILIH JAWABAN TERBAIK</span><div class="question">'+q[0]+'</div>'+q[1].map((o,j)=>'<button class="option" onclick="answer('+j+')">'+String.fromCharCode(65+j)+'. '+o+'</button>').join('')+'<div id="fb" class="feedback hidden" aria-live="polite"></div><button id="next" class="btn hidden" onclick="nextQuestion()">Lanjut →</button>'}
+function answer(j){if(answered)return;answered=true;let q=DATA[current].qs[index],opts=[...document.querySelectorAll(".option")];opts.forEach((b,k)=>{b.disabled=true;if(k===q[2])b.classList.add("correct");else if(k===j)b.classList.add("wrong")});let ok=j===q[2];if(ok)score+=10;$("fb").classList.remove("hidden");$("fb").innerHTML="<b>"+(ok?"Tepat! +10 poin":"Belum tepat.")+"</b> "+q[3];$("next").classList.remove("hidden");$("progress").style.width=((index+1)/5*100)+"%"}
+function nextQuestion(){index++;answered=false;if(index<5){renderQuestion();return}showResult()}
+function showResult(){hideAll();$("result").classList.remove("hidden");$("resultScore").textContent=score+" / 50 poin";$("resultTitle").textContent="Pos "+DATA[current].id+" selesai!";$("badge").textContent=score>=40?"🏅":score>=20?"⭐":"💪";$("resultText").innerHTML="<b>Misi tindakan:</b> "+DATA[current].mission+"<br><br>"+(score>=40?"Hebat! Pemahamanmu sangat baik.":score>=20?"Bagus! Baca kembali umpan balik untuk memperkuat pemahaman.":"Terus berlatih. Kamu dapat mengulang pos ini.") ;earned[current]=Math.max(earned[current],score);done[current]=true}
+function retry(){startUnit(current)}
+function resetGame(){earned=[0,0,0,0];done=[false,false,false,false];showMap()}
+</script></body></html>
